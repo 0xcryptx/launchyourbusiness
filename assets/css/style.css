@@ -700,9 +700,78 @@ body.nav-open .site-header {
 
 .statement {
   display: grid;
-  grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
-  gap: clamp(2rem, 6vw, 6rem);
-  align-items: start;
+  grid-template-columns: minmax(0, 0.9fr) auto minmax(0, 1.1fr);
+  gap: clamp(2rem, 5vw, 5rem);
+  align-items: center;
+}
+
+/* thought bubble between the heading and the text */
+.thought svg {
+  width: clamp(8rem, 13vw, 12rem);
+  height: auto;
+  overflow: visible;
+  color: var(--tan);
+}
+
+.thought-cloud,
+.thought-trail {
+  stroke: currentColor;
+  stroke-width: 1.6;
+  stroke-linecap: round;
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+  transition: stroke-dashoffset 1.4s cubic-bezier(0.65, 0, 0.35, 1) 0.2s;
+}
+
+.thought-trail {
+  transition-duration: 0.5s;
+}
+
+.thought-trail:nth-of-type(1) {
+  transition-delay: 1.3s;
+}
+
+.thought-trail:nth-of-type(2) {
+  transition-delay: 1.55s;
+}
+
+.thought.is-visible .thought-cloud,
+.thought.is-visible .thought-trail,
+html:not(.js) .thought-cloud,
+html:not(.js) .thought-trail {
+  stroke-dashoffset: 0;
+}
+
+.thought-dots circle {
+  fill: currentColor;
+  opacity: 0.25;
+  animation: thinking 1.4s ease-in-out infinite;
+}
+
+.thought-dots circle:nth-child(2) {
+  animation-delay: 0.2s;
+}
+
+.thought-dots circle:nth-child(3) {
+  animation-delay: 0.4s;
+}
+
+@keyframes thinking {
+  0%, 60%, 100% { opacity: 0.25; transform: translateY(0); }
+  30% { opacity: 1; transform: translateY(-3px); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .thought-cloud,
+  .thought-trail {
+    stroke-dashoffset: 0;
+    transition: none;
+  }
+
+  .thought-dots circle {
+    animation: none;
+    opacity: 0.8;
+  }
 }
 
 .statement h2 {
@@ -1066,8 +1135,8 @@ body.nav-open .site-header {
   border-radius: var(--radius);
 }
 
-/* the fifth card spans both columns: title on the left, copy on the right */
-.detail:last-child:nth-child(odd) {
+/* wide cards span both columns: title on the left, copy on the right */
+.detail--wide {
   grid-column: 1 / -1;
   display: grid;
   grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
@@ -1077,7 +1146,7 @@ body.nav-open .site-header {
   row-gap: 1rem;
 }
 
-.detail:last-child:nth-child(odd) .detail-copy {
+.detail--wide .detail-copy {
   grid-column: 2;
   grid-row: 1 / span 2;
 }
@@ -1588,6 +1657,11 @@ body.nav-open .site-header {
     gap: 1.1rem;
   }
 
+  .thought svg {
+    width: 7rem;
+    margin: 0.4rem auto 0.6rem;
+  }
+
   .statement h2 {
     font-size: 1.9rem;
   }
@@ -1723,7 +1797,7 @@ body.nav-open .site-header {
     border-radius: 14px;
   }
 
-  .detail:last-child:nth-child(odd) {
+  .detail--wide {
     row-gap: 0.5rem;
   }
 
@@ -1832,6 +1906,7 @@ body.nav-open .site-header {
 }
 
 .portrait {
+  position: relative;
   margin: 0;
   aspect-ratio: 4 / 5;
   border-radius: calc(var(--radius) + 6px);
@@ -1839,10 +1914,32 @@ body.nav-open .site-header {
   background: var(--black);
 }
 
+/* subtle warm tint in the brand sand over every photo of Judy */
+.portrait::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: var(--sand);
+  mix-blend-mode: multiply;
+  opacity: 0.28;
+  pointer-events: none;
+}
+
 .portrait img {
   width: 100%;
   height: 100%;
+  max-width: none;
   object-fit: cover;
+  object-position: center 18%;
+}
+
+.meet .about-body {
+  margin-bottom: 1.75rem;
+}
+
+/* home "Meet Judy" block: a little narrower than the full container */
+.meet {
+  max-width: 1080px;
 }
 
 .portrait-placeholder {
@@ -1878,6 +1975,7 @@ body.nav-open .site-header {
 
 .about-copy h2 {
   margin-bottom: 1.5rem;
+  font-size: clamp(1.9rem, 3.2vw, 2.6rem);
 }
 
 .about-body {
@@ -1908,7 +2006,7 @@ body.nav-open .site-header {
   }
 
   .portrait {
-    aspect-ratio: 5 / 4;
+    aspect-ratio: 4 / 5;
   }
 }
 
