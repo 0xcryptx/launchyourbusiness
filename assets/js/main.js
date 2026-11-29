@@ -266,6 +266,18 @@ document.addEventListener("DOMContentLoaded", () => {
     });
   };
 
+  /* ---------- You bring / I bring: the arrow draws across as you scroll ---------- */
+  const duos = [...document.querySelectorAll("[data-duo]")];
+  const updateDuos = (vh) => {
+    duos.forEach((el) => {
+      const r = el.getBoundingClientRect();
+      const p = reduceMotion ? 1 : clamp((vh * 0.9 - r.top) / (vh * 0.45), 0, 1);
+      el.style.setProperty("--dl", clamp(p / 0.8, 0, 1).toFixed(4));
+      el.style.setProperty("--dh", clamp((p - 0.8) / 0.2, 0, 1).toFixed(4));
+      el.classList.toggle("is-done", p >= 1);
+    });
+  };
+
   /* ---------- One scroll loop: header state, progress line, scrubbed text ---------- */
   const header = document.querySelector(".site-header");
   let ticking = false;
@@ -279,6 +291,7 @@ document.addEventListener("DOMContentLoaded", () => {
     header?.style.setProperty("--p", max > 0 ? clamp(y / max, 0, 1).toFixed(4) : "0");
     updateTimelines(vh);
     updateProcesses(vh);
+    updateDuos(vh);
 
     scrubs.forEach((s) => {
       const r = s.el.getBoundingClientRect();

@@ -912,6 +912,7 @@ body.nav-open .site-header {
   color: var(--muted);
 }
 
+
 .quote-rule {
   width: 4rem;
   height: 1px;
@@ -919,32 +920,178 @@ body.nav-open .site-header {
   background: var(--tan);
 }
 
+/* ---------- You bring / I bring (home) ---------- */
+
+/* text at each edge, the arrow fills the space between with equal gaps */
+.duo {
+  --dl: 0;
+  --dh: 0;
+  display: grid;
+  grid-template-columns: auto minmax(3rem, 1fr) auto;
+  align-items: center;
+  gap: clamp(1.5rem, 4vw, 3.5rem);
+}
+
+.duo-side .eyebrow {
+  margin-bottom: 1.1rem;
+}
+
+.duo-text {
+  font-family: var(--serif);
+  font-size: clamp(2rem, 3.7vw, 3.1rem);
+  font-weight: 500;
+  line-height: 1.1;
+  white-space: nowrap;
+}
+
+.duo-text em {
+  font-style: italic;
+  color: var(--tan);
+}
+
+/* "launched" stays ink until the arrow arrives */
+.duo-side:last-child .duo-text em {
+  color: var(--black);
+  transition: color 0.5s var(--ease);
+}
+
+.duo.is-done .duo-side:last-child .duo-text em {
+  color: var(--tan);
+}
+
+/* level with the text, below the labels */
+.duo-arrow-h {
+  display: flex;
+  align-items: center;
+  margin-top: 2.2rem;
+  color: var(--tan);
+}
+
+.duo-arrow-line {
+  flex: 1;
+  height: 1.5px;
+  margin-right: -1px;
+  background: currentColor;
+  transform: scaleX(var(--dl));
+  transform-origin: left;
+}
+
+.duo-arrow-head {
+  flex-shrink: 0;
+  width: 0.75rem;
+  height: 1.4rem;
+  overflow: visible;
+}
+
+.duo-arrow-head path,
+.duo-arrow--v path {
+  stroke: currentColor;
+  stroke-width: 1.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-dasharray: 1;
+}
+
+.duo-arrow-head path,
+.duo-arrow--v path + path {
+  stroke-dashoffset: calc(1 - var(--dh));
+}
+
+.duo-arrow--v path:first-child {
+  stroke-dashoffset: calc(1 - var(--dl));
+}
+
+.duo-arrow--v {
+  display: none;
+  overflow: visible;
+  color: var(--tan);
+}
+
+/* phones: stacked, the arrow turns to point down */
+@media (max-width: 760px) {
+  .duo {
+    grid-template-columns: 1fr;
+    gap: 0;
+  }
+
+  .duo-arrow-h {
+    display: none;
+  }
+
+  .duo-arrow--v {
+    display: block;
+    width: 1.1rem;
+    height: 6.75rem;
+    margin: 1.6rem auto;
+  }
+
+  .duo-text {
+    font-size: 2.1rem;
+    white-space: normal;
+  }
+
+  .duo-text br {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .duo {
+    --dl: 1;
+    --dh: 1;
+  }
+
+  .duo-side:last-child .duo-text em {
+    color: var(--tan);
+  }
+}
+
 /* ---------- Detail rows (programme page) ---------- */
 
 .details {
+  --dg: 1.25rem;
+  --dp: clamp(1.75rem, 3vw, 2.5rem);
   display: grid;
-  gap: 0;
-  border-top: 1px solid var(--line);
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--dg);
 }
 
 .detail {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  padding: var(--dp);
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+}
+
+/* the fifth card spans both columns: title on the left, copy on the right */
+.detail:last-child:nth-child(odd) {
+  grid-column: 1 / -1;
   display: grid;
-  grid-template-columns: 5rem minmax(0, 0.9fr) minmax(0, 1.3fr);
-  gap: 1.5rem 2.5rem;
-  padding: 2.75rem 0;
-  border-bottom: 1px solid var(--line);
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  grid-template-rows: auto 1fr;
+  /* lines the copy up with the right-hand cards above */
+  column-gap: calc(var(--dg) + 2 * var(--dp));
+  row-gap: 1rem;
+}
+
+.detail:last-child:nth-child(odd) .detail-copy {
+  grid-column: 2;
+  grid-row: 1 / span 2;
 }
 
 .detail-num {
   font-family: var(--serif);
   font-style: italic;
-  font-size: 2.2rem;
+  font-size: 1.8rem;
   line-height: 1;
   color: var(--tan);
 }
 
 .detail h3 {
-  font-size: clamp(1.8rem, 3vw, 2.3rem);
+  font-size: clamp(1.7rem, 2.6vw, 2.1rem);
 }
 
 .detail-copy {
@@ -1255,7 +1402,8 @@ body.nav-open .site-header {
 .footer-bottom {
   display: flex;
   flex-wrap: wrap;
-  justify-content: space-between;
+  justify-content: center;
+  text-align: center;
   gap: 0.75rem 2rem;
   margin-top: 3.5rem;
   padding-top: 1.5rem;
@@ -1564,25 +1712,49 @@ body.nav-open .site-header {
     margin-top: 1.3rem;
   }
 
-  /* Programme detail rows */
+  /* Programme detail cards: same grid as desktop, scaled down */
+  .details {
+    --dg: 0.6rem;
+    --dp: 0.95rem;
+  }
+
   .detail {
-    grid-template-columns: 2.6rem 1fr;
-    gap: 0.6rem 0.4rem;
-    padding: 1.6rem 0;
+    gap: 0.5rem;
+    border-radius: 14px;
+  }
+
+  .detail:last-child:nth-child(odd) {
+    row-gap: 0.5rem;
   }
 
   .detail-num {
-    font-size: 1.5rem;
+    font-size: 1.15rem;
   }
 
   .detail h3 {
-    font-size: 1.6rem;
+    font-size: 1.15rem;
+    line-height: 1.15;
   }
 
   .detail-copy {
-    grid-column: 2;
-    gap: 0.7rem;
-    font-size: 0.97rem;
+    gap: 0.55rem;
+    font-size: 0.78rem;
+    line-height: 1.5;
+  }
+
+  .detail-list {
+    gap: 0.35rem;
+    margin-top: 0.1rem;
+  }
+
+  .detail-list li {
+    padding-left: 1.15rem;
+  }
+
+  .detail-list li::before {
+    top: 0.25em;
+    width: 0.8rem;
+    height: 0.8rem;
   }
 
   /* CTA */
@@ -1626,6 +1798,7 @@ body.nav-open .site-header {
   .footer-bottom {
     margin-top: 2.25rem;
     flex-direction: column;
+    align-items: center;
   }
 }
 
