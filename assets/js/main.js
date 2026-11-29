@@ -191,23 +191,24 @@ document.addEventListener("DOMContentLoaded", () => {
     });
   }
 
-  /* ---------- Process steps light up as you pass them ---------- */
-  const steps = document.querySelectorAll(".process li");
-  if ("IntersectionObserver" in window && !reduceMotion) {
-    const stepIO = new IntersectionObserver(
-      (entries) => {
-        entries.forEach((entry) => {
-          if (!entry.isIntersecting) return;
-          entry.target.classList.add("is-active");
-          stepIO.unobserve(entry.target);
-        });
-      },
-      { rootMargin: "0px 0px -30% 0px" }
-    );
-    steps.forEach((s) => stepIO.observe(s));
-  } else {
-    steps.forEach((s) => s.classList.add("is-active"));
-  }
+  /* ---------- Process line grows step to step as you scroll ---------- */
+  const processes = [...document.querySelectorAll(".process")].map((el) => ({
+    el,
+    steps: [...el.querySelectorAll("li")],
+  }));
+  const updateProcesses = (vh) => {
+    processes.forEach(({ el, steps }) => {
+      const r = el.getBoundingClientRect();
+      // starts when the row is 85% down the screen, finishes when it reaches 35%
+      const p = reduceMotion ? 1 : clamp((vh * 0.85 - r.top) / (vh * 0.5), 0, 1);
+      const n = steps.length;
+      steps.forEach((li, i) => {
+        const seg = clamp(p * n - i, 0, 1);
+        li.style.setProperty("--seg", seg.toFixed(4));
+        li.classList.toggle("is-active", p * n > i);
+      });
+    });
+  };
 
   /* ---------- Text that lights up word by word while scrolling ---------- */
   const scrubs = reduceMotion
@@ -277,6 +278,7 @@ document.addEventListener("DOMContentLoaded", () => {
     const max = document.documentElement.scrollHeight - vh;
     header?.style.setProperty("--p", max > 0 ? clamp(y / max, 0, 1).toFixed(4) : "0");
     updateTimelines(vh);
+    updateProcesses(vh);
 
     scrubs.forEach((s) => {
       const r = s.el.getBoundingClientRect();

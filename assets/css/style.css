@@ -2221,13 +2221,8 @@ body.nav-open .site-header {
 
 .process li::after {
   background:
-    linear-gradient(var(--black), var(--black)) no-repeat left / 0% 100%,
+    linear-gradient(var(--black), var(--black)) no-repeat left / calc(var(--seg, 0) * 100%) 100%,
     var(--line-strong);
-  transition: background-size 0.85s cubic-bezier(0.65, 0, 0.35, 1) 0.1s;
-}
-
-.process li.is-active::after {
-  background-size: 100% 100%, auto;
 }
 
 .dark .process li::before {
@@ -2240,12 +2235,8 @@ body.nav-open .site-header {
 
 .dark .process li::after {
   background:
-    linear-gradient(var(--white), var(--white)) no-repeat left / 0% 100%,
+    linear-gradient(var(--white), var(--white)) no-repeat left / calc(var(--seg, 0) * 100%) 100%,
     var(--line-dark);
-}
-
-.dark .process li.is-active::after {
-  background-size: 100% 100%, auto;
 }
 
 /* ---------- Timeline (programme page): line fills as you scroll ---------- */
