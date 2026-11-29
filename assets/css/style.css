@@ -2320,12 +2320,12 @@ body.nav-open .site-header {
   stroke-width: 1.5;
   stroke-dasharray: 1;
   stroke-dashoffset: 1;
-  transition: stroke-dashoffset 0.8s cubic-bezier(0.65, 0, 0.35, 1);
+  transition: stroke-dashoffset 0.45s cubic-bezier(0.65, 0, 0.35, 1);
 }
 
 .timeline-item.is-active .timeline-outline path {
   stroke-dashoffset: 0;
-  transition-delay: 0.2s;
+  transition-delay: 0.05s;
 }
 
 @media (prefers-reduced-motion: reduce) {
