@@ -1195,6 +1195,374 @@ html:not(.js) .thought-trail {
   background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%238A6A4F' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4.5 12.5 9.5 17.5 19.5 6.5'/%3E%3C/svg%3E") center / contain no-repeat;
 }
 
+/* ---------- Booking page ---------- */
+
+.book-options {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.25rem;
+  align-items: stretch;
+}
+
+.book-option {
+  display: flex;
+  flex-direction: column;
+  gap: 1.1rem;
+  padding: clamp(1.75rem, 3.5vw, 2.75rem);
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+}
+
+.book-option h2 {
+  font-size: clamp(1.9rem, 3vw, 2.4rem);
+}
+
+.book-option > p {
+  font-weight: 300;
+  color: var(--muted);
+}
+
+.book-tag {
+  font-size: 0.74rem;
+  font-weight: 500;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+  color: var(--tan);
+}
+
+.book-btn {
+  align-self: flex-start;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  margin-top: auto;
+}
+
+.book-btn svg {
+  width: 1rem;
+  height: 1rem;
+}
+
+.book-option .detail-list {
+  margin-bottom: 0.75rem;
+}
+
+/* the main programme: dark, stands out */
+.book-option--featured {
+  background: var(--black);
+  border-color: var(--black);
+  color: var(--white);
+}
+
+.book-option--featured .book-tag {
+  color: var(--sand);
+}
+
+.book-option--featured > p {
+  color: rgba(255, 255, 255, 0.72);
+}
+
+.book-option--featured .detail-list {
+  color: var(--white);
+}
+
+.book-option--featured .detail-list li::before {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23CDB497' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4.5 12.5 9.5 17.5 19.5 6.5'/%3E%3C/svg%3E");
+}
+
+/* placeholder until the second option is ready */
+.book-option--empty {
+  min-height: 18rem;
+  background: transparent;
+  border-style: dashed;
+}
+
+.book-note {
+  margin-top: 2rem;
+  text-align: center;
+  color: var(--muted);
+  font-weight: 300;
+}
+
+.book-note .text-link {
+  margin-left: 0.5rem;
+}
+
+@media (max-width: 760px) {
+  .book-options {
+    grid-template-columns: 1fr;
+  }
+
+  .book-option--empty {
+    min-height: 10rem;
+  }
+
+  .book-btn {
+    align-self: stretch;
+    justify-content: center;
+  }
+}
+
+/* Terms agreement + locked booking buttons (same behaviour as TUMC) */
+.agree {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.75rem;
+  margin-top: 2.25rem;
+  cursor: pointer;
+  font-size: 0.95rem;
+  color: var(--muted);
+  -webkit-tap-highlight-color: transparent;
+}
+
+.agree input {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  opacity: 0;
+}
+
+.agree-box {
+  position: relative;
+  flex: none;
+  width: 22px;
+  height: 22px;
+  border: 1.5px solid var(--tan);
+  border-radius: 6px;
+  transition: background 0.2s, box-shadow 0.2s;
+}
+
+.agree-box::after {
+  content: "";
+  position: absolute;
+  left: 7px;
+  top: 3px;
+  width: 5px;
+  height: 10px;
+  border: solid var(--white);
+  border-width: 0 2px 2px 0;
+  transform: rotate(45deg) scale(0);
+  transition: transform 0.2s;
+}
+
+.agree input:checked + .agree-box {
+  background: var(--tan);
+}
+
+.agree input:checked + .agree-box::after {
+  transform: rotate(45deg) scale(1);
+}
+
+.agree input:focus-visible + .agree-box {
+  outline: 2px solid var(--tan);
+  outline-offset: 3px;
+}
+
+.agree-text a {
+  color: var(--tan);
+  text-underline-offset: 4px;
+}
+
+.agree.needs .agree-box {
+  animation: nudge 0.5s ease;
+  box-shadow: 0 0 0 4px rgba(138, 106, 79, 0.2);
+}
+
+@keyframes nudge {
+  0%, 100% { transform: none; }
+  20%, 60% { transform: translateX(-4px); }
+  40%, 80% { transform: translateX(4px); }
+}
+
+.agree-hint {
+  text-align: center;
+  max-height: 0;
+  overflow: hidden;
+  opacity: 0;
+  font-size: 0.85rem;
+  color: var(--tan);
+  transition: opacity 0.3s, max-height 0.3s, margin 0.3s;
+}
+
+.agree-hint.show {
+  max-height: 3rem;
+  opacity: 1;
+  margin-top: 0.6rem;
+}
+
+.book-btn.is-locked {
+  opacity: 0.45;
+}
+
+@media (max-width: 640px) {
+  .agree {
+    align-items: flex-start;
+    font-size: 0.9rem;
+  }
+
+  .agree-text {
+    max-width: 17rem;
+  }
+
+  .agree-box {
+    margin-top: 1px;
+  }
+}
+
+/* ---------- Terms page (no navbar, like TUMC) ---------- */
+
+.tc-page {
+  padding-top: calc(env(safe-area-inset-top, 0px) + clamp(6.5rem, 10vw, 8.5rem));
+}
+
+.tc-title {
+  font-size: clamp(2.4rem, 5vw, 3.6rem);
+}
+
+.back-float {
+  position: fixed;
+  top: calc(env(safe-area-inset-top, 0px) + 1.25rem);
+  left: clamp(1rem, 3vw, 2.5rem);
+  z-index: 20;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  min-height: 2.75rem;
+  padding: 0 1.25rem 0 1rem;
+  border: 1px solid rgba(205, 180, 151, 0.45);
+  border-radius: 999px;
+  background: rgba(17, 17, 17, 0.88);
+  -webkit-backdrop-filter: blur(12px) saturate(1.2);
+  backdrop-filter: blur(12px) saturate(1.2);
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.2);
+  color: var(--sand);
+  font-size: 0.72rem;
+  font-weight: 500;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  text-decoration: none;
+  transition: background 0.25s, color 0.25s, border-color 0.25s;
+}
+
+.back-float span:first-child {
+  font-size: 1rem;
+  letter-spacing: 0;
+  transition: transform 0.25s var(--ease);
+}
+
+.back-float:hover {
+  background: var(--sand);
+  border-color: var(--sand);
+  color: var(--black);
+}
+
+.back-float:hover span:first-child {
+  transform: translateX(-4px);
+}
+
+.tc-foot {
+  padding: 2rem var(--gutter) calc(2rem + env(safe-area-inset-bottom, 0px));
+  background: var(--black);
+  color: rgba(255, 255, 255, 0.6);
+  font-size: 0.85rem;
+  font-weight: 300;
+  text-align: center;
+}
+
+@media (max-width: 640px) {
+  .back-float {
+    top: calc(env(safe-area-inset-top, 0px) + 0.9rem);
+    left: 0.75rem;
+    min-height: 2.5rem;
+    padding: 0 0.9rem 0 0.75rem;
+    font-size: 0.64rem;
+    letter-spacing: 0.14em;
+  }
+}
+
+/* ---------- Terms content ---------- */
+
+.tc-wrap {
+  max-width: 50rem;
+}
+
+.tc-back-top {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 0.8rem;
+  font-weight: 500;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  text-decoration: none;
+  color: var(--tan);
+}
+
+.tc-back-top span:first-child {
+  transition: transform 0.25s var(--ease);
+}
+
+.tc-back-top:hover span:first-child {
+  transform: translateX(-4px);
+}
+
+.tc-intro {
+  margin-top: 1.75rem;
+  font-family: var(--serif);
+  font-size: clamp(1.5rem, 2.6vw, 1.9rem);
+  line-height: 1.25;
+}
+
+.tc-meta {
+  margin-top: 0.9rem;
+  font-size: 0.95rem;
+  font-weight: 300;
+  line-height: 1.7;
+  color: var(--muted);
+}
+
+.tc-meta a,
+.tc-sec a {
+  color: var(--tan);
+  text-underline-offset: 3px;
+}
+
+.tc {
+  margin-top: 2rem;
+  border-top: 1px solid var(--line);
+}
+
+.tc:empty {
+  min-height: 6rem;
+}
+
+.tc-sec {
+  padding: 1.9rem 0;
+  border-bottom: 1px solid var(--line);
+  color: var(--muted);
+  font-weight: 300;
+  line-height: 1.75;
+}
+
+.tc-sec h2 {
+  margin-bottom: 0.9rem;
+  font-family: var(--sans);
+  font-size: 1.1rem;
+  font-weight: 500;
+  color: var(--black);
+}
+
+.tc-sec p + p {
+  margin-top: 0.75rem;
+}
+
+.tc-back {
+  margin-top: 2.75rem;
+  text-align: center;
+}
+
 /* ---------- CTA band ---------- */
 
 .cta {
@@ -1483,6 +1851,7 @@ html:not(.js) .thought-trail {
 
 .footer-bottom a {
   text-decoration: none;
+  color: inherit;
 }
 
 .footer-bottom a:hover {

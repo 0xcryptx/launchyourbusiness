@@ -60,6 +60,58 @@ document.addEventListener("DOMContentLoaded", () => {
     if (e.matches) setMenu(false);
   });
 
+  /* ---------- Booking buttons: locked until the terms box is ticked ----------
+     Buttons carry data-pay and the real checkout link in data-href. */
+  const agreeBox = document.getElementById("agreeTerms");
+  const agreeRow = document.getElementById("agree");
+  const agreeHint = document.getElementById("agreeHint");
+  const payButtons = document.querySelectorAll("[data-pay]");
+  const syncPay = () => {
+    const ok = !agreeBox || agreeBox.checked;
+    payButtons.forEach((a) => {
+      a.classList.toggle("is-locked", !ok);
+      a.setAttribute("aria-disabled", String(!ok));
+    });
+    if (ok) {
+      agreeRow?.classList.remove("needs");
+      agreeHint?.classList.remove("show");
+    }
+  };
+  agreeBox?.addEventListener("change", syncPay);
+  syncPay();
+  payButtons.forEach((a) => {
+    a.addEventListener("click", (e) => {
+      e.preventDefault();
+      if (agreeBox && !agreeBox.checked) {
+        agreeRow?.classList.remove("needs");
+        void agreeRow?.offsetWidth;
+        agreeRow?.classList.add("needs");
+        agreeHint?.classList.add("show");
+        agreeRow?.scrollIntoView({ behavior: "smooth", block: "center" });
+        return;
+      }
+      const url = a.getAttribute("data-href");
+      if (url) window.open(url, "_blank", "noopener");
+    });
+  });
+
+  /* ---------- Terms page: back buttons return to where the visitor came from ---------- */
+  const from = new URLSearchParams(location.search).get("from");
+  const backMap = { book: ["Back to booking", "../book/"], footer: ["Back", "../"] };
+  const back = backMap[from] || backMap.book;
+  document.querySelectorAll("[data-back]").forEach((a) => {
+    a.href = back[1];
+    a.setAttribute("aria-label", back[0]);
+    const label = a.querySelector(".back-label");
+    if (label) label.textContent = back[0];
+    a.addEventListener("click", (e) => {
+      if (backMap[from] && history.length > 1) {
+        e.preventDefault();
+        history.back();
+      }
+    });
+  });
+
   /* ---------- Footer year ---------- */
   document.querySelectorAll("[data-year]").forEach((el) => {
     el.textContent = String(new Date().getFullYear());
