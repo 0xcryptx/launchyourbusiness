@@ -2290,17 +2290,48 @@ body.nav-open .site-header {
   background: var(--black-2);
   border: 1px solid var(--line-dark);
   border-radius: var(--radius);
-  transition: opacity 0.6s var(--ease), transform 0.35s var(--ease), border-color 0.35s var(--ease);
+  transition: opacity 0.6s var(--ease), transform 0.6s var(--ease), background-color 0.35s var(--ease);
 }
 
 .timeline-item:last-child {
   margin-bottom: 0;
 }
 
-.timeline-item:hover,
-.js .timeline-item.reveal.is-visible:hover {
-  transform: translateY(-3px);
-  border-color: rgba(205, 180, 151, 0.45);
+@media (hover: hover) {
+  .timeline-item:hover {
+    background-color: #222;
+  }
+}
+
+/* outline that draws round the card when the line reaches it (SVG added by main.js) */
+.timeline-outline {
+  position: absolute;
+  inset: -1px;
+  width: calc(100% + 2px);
+  height: calc(100% + 2px);
+  max-width: none;
+  overflow: visible;
+  pointer-events: none;
+}
+
+.timeline-outline path {
+  fill: none;
+  stroke: var(--sand);
+  stroke-width: 1.5;
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+  transition: stroke-dashoffset 0.8s cubic-bezier(0.65, 0, 0.35, 1);
+}
+
+.timeline-item.is-active .timeline-outline path {
+  stroke-dashoffset: 0;
+  transition-delay: 0.2s;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .timeline-outline path {
+    transition: none;
+  }
 }
 
 /* dot on the line */

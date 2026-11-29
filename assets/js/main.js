@@ -223,6 +223,36 @@ document.addEventListener("DOMContentLoaded", () => {
     el,
     items: [...el.querySelectorAll(".timeline-item")],
   }));
+
+  // each card gets an outline in two halves that start at the connector and meet on the right
+  const SVG_NS = "http://www.w3.org/2000/svg";
+  const drawOutline = (item, svg) => {
+    const w = item.offsetWidth;
+    const h = item.offsetHeight;
+    const r = Math.min(parseFloat(getComputedStyle(item).borderTopLeftRadius) || 0, h / 2);
+    const a = 0.75; // half the stroke, keeps it on the border line
+    const L = a, T = a, R = w - a, B = h - a, M = h / 2, rr = Math.max(r - a, 0);
+    svg.setAttribute("viewBox", `0 0 ${w} ${h}`);
+    const [top, bottom] = svg.children;
+    top.setAttribute("d", `M${L} ${M}V${T + rr}A${rr} ${rr} 0 0 1 ${L + rr} ${T}H${R - rr}A${rr} ${rr} 0 0 1 ${R} ${T + rr}V${M}`);
+    bottom.setAttribute("d", `M${L} ${M}V${B - rr}A${rr} ${rr} 0 0 0 ${L + rr} ${B}H${R - rr}A${rr} ${rr} 0 0 0 ${R} ${B - rr}V${M}`);
+  };
+  timelines.forEach(({ items }) =>
+    items.forEach((item) => {
+      const svg = document.createElementNS(SVG_NS, "svg");
+      svg.setAttribute("class", "timeline-outline");
+      svg.setAttribute("aria-hidden", "true");
+      svg.setAttribute("preserveAspectRatio", "none");
+      for (let i = 0; i < 2; i++) {
+        const path = document.createElementNS(SVG_NS, "path");
+        path.setAttribute("pathLength", "1");
+        svg.appendChild(path);
+      }
+      item.appendChild(svg);
+      drawOutline(item, svg);
+      if ("ResizeObserver" in window) new ResizeObserver(() => drawOutline(item, svg)).observe(item);
+    })
+  );
   const updateTimelines = (vh) => {
     timelines.forEach(({ el, items }) => {
       const r = el.getBoundingClientRect();
