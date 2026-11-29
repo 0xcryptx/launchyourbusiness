@@ -218,6 +218,23 @@ document.addEventListener("DOMContentLoaded", () => {
         return { el, words, lit: -1 };
       });
 
+  /* ---------- Timeline: line fills as you scroll, dots light up when reached ---------- */
+  const timelines = [...document.querySelectorAll("[data-timeline]")].map((el) => ({
+    el,
+    items: [...el.querySelectorAll(".timeline-item")],
+  }));
+  const updateTimelines = (vh) => {
+    timelines.forEach(({ el, items }) => {
+      const r = el.getBoundingClientRect();
+      const fill = reduceMotion ? 1 : clamp((vh * 0.6 - r.top) / r.height, 0, 1);
+      el.style.setProperty("--fill", fill.toFixed(4));
+      const reached = fill * r.height;
+      items.forEach((item) => {
+        item.classList.toggle("is-active", item.offsetTop + item.offsetHeight / 2 <= reached + 1);
+      });
+    });
+  };
+
   /* ---------- One scroll loop: header state, progress line, scrubbed text ---------- */
   const header = document.querySelector(".site-header");
   let ticking = false;
@@ -229,6 +246,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
     const max = document.documentElement.scrollHeight - vh;
     header?.style.setProperty("--p", max > 0 ? clamp(y / max, 0, 1).toFixed(4) : "0");
+    updateTimelines(vh);
 
     scrubs.forEach((s) => {
       const r = s.el.getBoundingClientRect();
