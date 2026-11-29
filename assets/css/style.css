@@ -2248,6 +2248,11 @@ body.nav-open .site-header {
   background-size: 100% 100%, auto;
 }
 
+/* dark section straight after the dark hero: hairline so they don't merge */
+.section--joined {
+  border-top: 1px solid var(--line-dark);
+}
+
 /* ---------- Timeline (programme page): line fills as you scroll ---------- */
 
 .timeline {
