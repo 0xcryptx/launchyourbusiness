@@ -162,7 +162,7 @@
         '<span class="launch__mark launch__logo" role="img" aria-label="Launch Your Business"></span>' +
         '<div class="launch__intro">' +
         '<p class="launch__eyebrow">Launching tonight</p>' +
-        '<h1 class="launch__title">Something <em>big</em><br />is about to launch</h1>' +
+        '<h1 class="launch__title">Ideas become<br /><em>businesses</em> tonight.</h1>' +
         '<p class="launch__sub">Launch Your Business with Judy Bardell-Browne goes live tonight. Get ready to turn your idea into a business of your own.</p>' +
         "</div>" +
         '<div class="launch__clock" role="timer" aria-live="off">' +
