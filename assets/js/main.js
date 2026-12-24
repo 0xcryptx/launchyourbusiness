@@ -332,6 +332,26 @@ document.addEventListener("DOMContentLoaded", () => {
 
   /* ---------- One scroll loop: header state, progress line, scrubbed text ---------- */
   const header = document.querySelector(".site-header");
+  /* Glides the scroll line to its target on its own frames, so fast flicks on phones don't make it jump */
+  function glider(paint) {
+    var goal = 0, shown = -1, frame = 0, last = 0;
+    var calm = window.matchMedia("(prefers-reduced-motion: reduce)");
+    function step(time) {
+      var dt = Math.min(50, last ? time - last : 16);
+      last = time;
+      shown += (goal - shown) * (1 - Math.exp(-dt / 110));
+      if (Math.abs(goal - shown) < 0.0004) shown = goal;
+      paint(shown);
+      if (shown === goal) { frame = 0; last = 0; } else frame = requestAnimationFrame(step);
+    }
+    return function (p) {
+      goal = p;
+      if (shown < 0 || calm.matches) { shown = p; paint(p); }
+      else if (!frame && shown !== goal) frame = requestAnimationFrame(step);
+    };
+  }
+  const line = document.querySelector(".scroll-progress");
+  const moveLine = glider((p) => { if (line) line.style.transform = `scaleX(${p.toFixed(5)})`; });
   let ticking = false;
   const onScroll = () => {
     ticking = false;
@@ -340,7 +360,7 @@ document.addEventListener("DOMContentLoaded", () => {
     header?.classList.toggle("is-scrolled", y > 10);
 
     const max = document.documentElement.scrollHeight - vh;
-    header?.style.setProperty("--p", max > 0 ? clamp(y / max, 0, 1).toFixed(4) : "0");
+    moveLine(max > 0 ? clamp(y / max, 0, 1) : 0);
     updateTimelines(vh);
     updateProcesses(vh);
     updateDuos(vh);
